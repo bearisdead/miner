@@ -24,8 +24,7 @@ type MinerView,
 
 type WithdrawalView,
 
-} from "@/lib/miner-shared";
-type MinerRow = {
+} from "@/lib/miner-shared";type MinerRow = {
 
 id: string;
 
@@ -51,8 +50,7 @@ electricity_until_ms: number | null;
 
 accrual_ms: number;
 
-};
-type SettingsRow = {
+};type SettingsRow = {
 
 token_address: string;
 
@@ -62,13 +60,11 @@ pool_balance: number;
 
 admin_pin: string;
 
-};
-function round6(value: number) {
+};function round6(value: number) {
 
 return Math.round(value * 1e6) / 1e6;
 
-}
-function makeRecoveryCode(): string {
+}function makeRecoveryCode(): string {
 
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -80,8 +76,7 @@ for (let i = 0; i < 6; i += 1) code += alphabet[bytes[i]! % alphabet.length];
 
 return code;
 
-}
-function pinsMatch(input: string, stored: string) {
+}function pinsMatch(input: string, stored: string) {
 
 const a = Buffer.from(input);
 
@@ -91,8 +86,7 @@ if (a.length !== b.length) return false;
 
 return timingSafeEqual(a, b);
 
-}
-async function ensureInstalled() {
+}async function ensureInstalled() {
 
 const sql = await getSql();
 
@@ -100,8 +94,7 @@ await sql    create table if not exists miner_deposits (       tx_hash text prim
 
 await sql    update miner_settings     set token_address = '0xD2b80F2a2c8aE73c10F4822AA2D955cBb6aB22d7',         pool_wallet = '0x92C2f3324681BAb5edC77cedFF427ba818ec773D'     where token_address = '0x0000000000000000000000000000000000000000'        or pool_wallet = '0x0000000000000000000000000000000000000000'  ;
 
-}
-async function settings() {
+}async function settings() {
 
 if (isNetlifyStore()) {
 
@@ -121,8 +114,7 @@ if (!rows[0]) throw new Error("Miner settings are missing.");
 
 return rows[0];
 
-}
-async function readMiner(secret: string) {
+}async function readMiner(secret: string) {
 
 if (isNetlifyStore()) {
 
@@ -140,8 +132,7 @@ const rows = await sql    select       id,       secret,       x_handle,       p
 
 return rows[0] ?? null;
 
-}
-async function settle(row: MinerRow) {
+}async function settle(row: MinerRow) {
 
 const now = Date.now();
 
@@ -217,8 +208,7 @@ await sql      update miners       set electricity_until = to_timestamp(${capped
 
 return { ...row, balance, lifetime_mined: lifetime, accrual_ms: now, electricity_until_ms: cappedSql };
 
-}
-async function withdrawalsFor(minerId: string) {
+}async function withdrawalsFor(minerId: string) {
 
 if (isNetlifyStore()) {
 
@@ -284,8 +274,7 @@ createdAt: row.created_at,
 
 }));
 
-}
-async function present(secret: string): Promise<MinerView | null> {
+}async function present(secret: string): Promise<MinerView | null> {
 
 const found = await readMiner(secret);
 
@@ -337,8 +326,7 @@ chainId: CHAIN_ID,
 
 };
 
-}
-export const startChallenge = createServerFn({ method: "POST" }).handler(async () => {
+}export const startChallenge = createServerFn({ method: "POST" }).handler(async () => {
 
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -368,8 +356,7 @@ await sqlinsert into miner_challenges (id, code) values (${id}, ${code});
 
 return { id, code };
 
-});
-async function verifyOnNetlify(
+});async function verifyOnNetlify(
 
 challengeId: string,
 
@@ -471,8 +458,7 @@ const view = await present(secret);
 
 return { ok: true as const, secret, checked, view };
 
-}
-export const verifyPost = createServerFn({ method: "POST" })
+}export const verifyPost = createServerFn({ method: "POST" })
 
 .validator((input: { challengeId: string; postUrl: string }) => {
 
@@ -556,8 +542,7 @@ view,
 
 };
 
-});
-export const getMiner = createServerFn({ method: "POST" })
+});export const getMiner = createServerFn({ method: "POST" })
 
 .validator((input: { secret: string }) => {
 
@@ -577,8 +562,7 @@ if (!view) return { ok: false as const, error: "Session ended. Link X again." };
 
 return { ok: true as const, view };
 
-});
-async function activate(
+});async function activate(
 
 secret: string,
 
@@ -668,18 +652,15 @@ if (!view) return { ok: false, error: "Session ended. Link X again." };
 
 return { ok: true, view };
 
-}
-export const buyElectricity = createServerFn({ method: "POST" })
+}export const buyElectricity = createServerFn({ method: "POST" })
 
 .validator((input: { secret: string; postId: string }) => input)
 
-.handler(async ({ data }) => activate(data.secret, data.postId, "power"));
-export const buyGraphics = createServerFn({ method: "POST" })
+.handler(async ({ data }) => activate(data.secret, data.postId, "power"));export const buyGraphics = createServerFn({ method: "POST" })
 
 .validator((input: { secret: string; postId: string }) => input)
 
-.handler(async ({ data }) => activate(data.secret, data.postId, "gpu"));
-export const withdrawCoins = createServerFn({ method: "POST" })
+.handler(async ({ data }) => activate(data.secret, data.postId, "gpu"));export const withdrawCoins = createServerFn({ method: "POST" })
 
 .validator((input: { secret: string; address: string; amount: number }) => {
 
@@ -793,13 +774,11 @@ const view = await present(data.secret);
 
 return { ok: true as const, view };
 
-});
-function isAddress(value: string) {
+});function isAddress(value: string) {
 
 return /^0x[a-fA-F0-9]{40}$/.test(value.trim());
 
-}
-async function readTweet(id: string): Promise<string | null> {
+}async function readTweet(id: string): Promise<string | null> {
 
 try {
 
@@ -817,8 +796,7 @@ return null;
 
 }
 
-}
-export const confirmDeposit = createServerFn({ method: "POST" })
+}export const confirmDeposit = createServerFn({ method: "POST" })
 
 .validator((input: { secret: string; txHash: string }) => {
 
@@ -918,8 +896,7 @@ return { ok: false as const, error: err instanceof Error ? err.message : "Could 
 
 }
 
-});
-export const adminState = createServerFn({ method: "POST" })
+});export const adminState = createServerFn({ method: "POST" })
 
 .validator((input: { pin: string }) => input)
 
@@ -955,8 +932,7 @@ const miners = await sqlselect count(*)::int as count from miners;
 
 return { ok: true as const, settings: cfg, withdrawals, miners: miners[0]?.count ?? 0 };
 
-});
-export const adminAddPool = createServerFn({ method: "POST" })
+});export const adminAddPool = createServerFn({ method: "POST" })
 
 .validator((input: { pin: string; amount: number }) => input)
 
@@ -988,8 +964,7 @@ await sqlupdate miner_settings set pool_balance = pool_balance + ${amount} where
 
 return { ok: true as const };
 
-});
-export const adminCreditPool = createServerFn({ method: "POST" })
+});export const adminCreditPool = createServerFn({ method: "POST" })
 
 .validator((input: { pin: string; txHash: string }) => input)
 
@@ -1001,8 +976,7 @@ if (!pinsMatch(data.pin, cfg.admin_pin)) return { ok: false as const, error: "Wr
 
 return { ok: true as const, note: "Manual credit recorded." };
 
-});
-export const adminSaveCoin = createServerFn({ method: "POST" })
+});export const adminSaveCoin = createServerFn({ method: "POST" })
 
 .validator((input: { pin: string; tokenAddress: string; poolWallet: string }) => input)
 
@@ -1038,8 +1012,7 @@ await sql        update miner_settings         set token_address = ${data.tokenA
 
 return { ok: true as const };
 
-});
-export const adminMarkSent = createServerFn({ method: "POST" })
+});export const adminMarkSent = createServerFn({ method: "POST" })
 
 .validator((input: { pin: string; id: number; txHash: string }) => input)
 
@@ -1075,8 +1048,7 @@ await sql        update miner_withdrawals         set status = 'sent', tx_hash =
 
 return { ok: true as const };
 
-});
-export const restoreByCode = createServerFn({ method: "POST" })
+});export const restoreByCode = createServerFn({ method: "POST" })
 
 .validator((input: { code: string }) => {
 
