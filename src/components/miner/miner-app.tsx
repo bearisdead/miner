@@ -125,6 +125,44 @@ export function MinerApp() {
       <div className="relative z-10 flex h-full flex-col">
       {screen === "intro" ? (
         <Intro onDone={finishIntro} onAdmin={() => setScreen("admin")} />
+      ) : screen === "admin" ? (
+        <section className="flex flex-1 flex-col overflow-hidden px-5 pt-6">
+          <div className="mb-4 flex items-center gap-3">
+            <button className="grid h-10 w-10 place-items-center rounded-full border border-line text-lg" onClick={() => setScreen("intro")}>←</button>
+            <h2 className="text-xl font-semibold">ADMIN</h2>
+          </div>
+          {!adminOpen ? (
+            <div className="rounded-2xl border border-line bg-surface p-4">
+              <label className="mb-2 block text-xs uppercase tracking-wide text-muted">PASSWORD</label>
+              <input
+                type="password"
+                value={adminPass}
+                onChange={(e) => setAdminPass(e.target.value)}
+                className="h-12 w-full rounded-xl border border-line bg-bg px-4 text-fg outline-none"
+                placeholder="Enter password"
+              />
+              <button
+                className="mt-3 h-12 w-full rounded-full bg-neon font-extrabold text-neon-fg"
+                onClick={() => { if (adminPass === "P455W6R0") setAdminOpen(true); else setAdminPass(""); }}
+              >
+                ENTER
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-1 flex-col gap-2 overflow-auto">
+              <p className="text-sm text-muted">SITE MAP</p>
+              {(["intro","start","link","restore","hub","dash","tower","lair","wallet"] as const).map((s) => (
+                <button
+                  key={s}
+                  className="rounded-xl border border-line bg-surface px-4 py-3 text-left text-sm font-semibold"
+                  onClick={() => setScreen(s)}
+                >
+                  {s.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
       ) : screen === "start" ? (
         <Start onNext={() => setScreen("link")} />
       ) : screen === "link" ? (
