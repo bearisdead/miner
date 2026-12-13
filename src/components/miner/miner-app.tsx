@@ -42,6 +42,8 @@ type Screen = "intro" | "start" | "link" | "hub" | "tower" | "lair" | "dash" | "
 
 export function MinerApp() {
   const [screen, setScreen] = useState<Screen>("intro");
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [adminPass, setAdminPass] = useState("");
   const [ready, setReady] = useState(false);
   const [view, setView] = useState<MinerView | null>(null);
   const [secret, setSecret] = useState("");
@@ -151,7 +153,7 @@ export function MinerApp() {
   );
 }
 
-function Intro({ onDone }: { onDone: () => void }) {
+function Intro({ onDone, onAdmin }: { onDone: () => void; onAdmin: () => void }) {
   const done = useRef(onDone);
   done.current = onDone;
   useEffect(() => {
@@ -170,6 +172,9 @@ function Intro({ onDone }: { onDone: () => void }) {
       <div className="absolute inset-x-0 bottom-0 safe-bottom bg-gradient-to-t from-bg via-bg/80 to-transparent px-5 pt-16">
         <button type="button" onClick={onDone} className="glow-btn mt-2 h-14 w-full rounded-full bg-neon text-lg font-extrabold text-bg">
           GET STARTED
+        </button>
+        <button type="button" onClick={onAdmin} className="mt-3 h-8 w-full text-sm text-white/70 underline">
+          Admin
         </button>
       </div>
     </section>
