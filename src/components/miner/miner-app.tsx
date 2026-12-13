@@ -118,7 +118,9 @@ export function MinerApp() {
   }
 
   return (
-    <main className="mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-bg text-fg">
+    <main className="relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-bg text-fg">
+      <img src="/splash-bg.png" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover" style={{ objectPosition: screen === 'hub' ? 'center top' : screen === 'tower' ? 'left top' : screen === 'lair' ? 'right center' : screen === 'dash' ? 'center' : 'center bottom', opacity: 0.45 }} />
+      <div className="relative z-10 flex h-full flex-col">
       {screen === "intro" ? (
         <Intro onDone={finishIntro} />
       ) : screen === "start" ? (
@@ -144,6 +146,7 @@ export function MinerApp() {
       ) : (
         <Start onNext={() => setScreen("link")} />
       )}
+      </div>
     </main>
   );
 }
