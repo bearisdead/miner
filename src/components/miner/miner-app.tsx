@@ -124,7 +124,7 @@ export function MinerApp() {
       <img src="/splash-bg.png" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover" style={{ objectPosition: screen === 'hub' ? 'center top' : screen === 'tower' ? 'left top' : screen === 'lair' ? 'right center' : screen === 'dash' ? 'center' : 'center bottom', opacity: 0.45 }} />
       <div className="relative z-10 flex h-full flex-col">
       {screen === "intro" ? (
-        <Intro onDone={finishIntro} />
+        <Intro onDone={finishIntro} onAdmin={() => setScreen("admin")} />
       ) : screen === "start" ? (
         <Start onNext={() => setScreen("link")} />
       ) : screen === "link" ? (
